@@ -1,0 +1,216 @@
+:root {
+    --accent: #ff7200;
+    --accent-dark: #e65c00;
+    --text: #fff;
+    --on-accent: #000;
+    --font-heading: 'Times New Roman', Times, serif;
+    --overlay: rgba(0, 0, 0, 0.5);
+    --gutter: 20px; /* distance from the screen edge */
+}
+ 
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+ 
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+ 
+.main {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background:
+        linear-gradient(var(--overlay), var(--overlay)),
+        url(../images/bg.jpg) center / cover;
+}
+ 
+.navbar {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 75px;
+    padding-inline: var(--gutter);
+}
+ 
+.icon {
+    width: 200px;
+    flex-shrink: 0;
+}
+ 
+.logo {
+    color: var(--accent);
+    font-size: 35px;
+}
+ 
+.menu {
+    flex: 1;
+    min-width: 0;
+}
+ 
+.menu ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 62px;
+    list-style: none;
+}
+ 
+.menu li {
+    font-size: 14px;
+}
+ 
+.menu a {
+    color: var(--text);
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.4s ease-in-out;
+}
+ 
+.menu a:hover {
+    color: var(--accent);
+}
+ 
+.search {
+    display: flex;
+    width: 330px;
+    flex-shrink: 0;
+}
+ 
+.srch {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 10px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid;
+    border-right: none;
+    border-radius: 5px 0 0 5px;
+}
+ 
+.btn {
+    height: 40px;
+    padding: 0 20px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--text);
+    background: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+}
+ 
+.srch:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+}
+ 
+.btn:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
+ 
+/* Hero content */
+.content {
+    width: 100%;
+    padding-inline: var(--gutter);
+    color: var(--accent);
+}
+ 
+.content h1 {
+    margin-top: clamp(40px, 9vw, 108px);
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 3.125rem);
+    letter-spacing: 2px;
+}
+ 
+.par {
+    margin-bottom: 25px;
+    letter-spacing: 1.2px;
+    line-height: 1.6;
+}
+ 
+.cnbtn {
+    min-width: 160px;
+    height: 40px;
+    font: inherit;
+    font-size: 18px;
+    color: var(--on-accent);
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+ 
+.cnbtn:hover {
+    background: var(--accent-dark);
+}
+ 
+.cnbtn:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
+ 
+/* Login form */
+.form {
+    position: absolute;
+    top: 100px;
+    right: var(--gutter);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 250px;
+    padding: 25px;
+    color: var(--text);
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 10px;
+}
+ 
+.form input {
+    width: 100%;
+    height: 40px;
+    padding: 10px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid;
+    border-radius: 5px;
+}
+ 
+.form input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+ 
+.form input:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+}
+ 
+.form .cnbtn {
+    width: 100%;
+}
+ 
+.link {
+    font-size: 14px;
+}
+ 
+.link a {
+    color: var(--accent);
+}
+ 
+@media (max-width: 900px) {
+    .form {
+        position: static;
+        margin: 30px auto;
+    }
+}
+ 
